@@ -12,10 +12,10 @@ const locations = [
   {id:'caverns',name:'Crystal Caverns',icon:'♦',x:0,z:27,color:'#62c5d7',land:'#5c788c',detail:'Gather the starlight'}
 ];
 function mesh(g,m,parent,x=0,y=0,z=0,sx=1,sy=1,sz=1){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
-function crystal(parent,x,y,z,color,size=1){const m=toon(color,{emissive:color,emissiveIntensity:.28,flatShading:true});const c=mesh(new THREE.OctahedronGeometry(size,0),m,parent,x,y,z,.65,1.7,.65);c.rotation.z=.12;return c}
+function crystal(parent,x,y,z,color,size=1){const m=toon(color,{emissive:color,emissiveIntensity:.28});const c=mesh(new THREE.OctahedronGeometry(size,0),m,parent,x,y,z,.65,1.7,.65);c.rotation.z=.12;return c}
 function tree(parent,x,z,color='#efb4cd',scale=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(scale);parent.add(g);mesh(new THREE.CylinderGeometry(.12,.18,1.4,6),toon('#765b69'),g,0,.6,0);for(let i=0;i<4;i++){let y=.85+i*.35;mesh(new THREE.IcosahedronGeometry(.55-i*.06,1),toon(color),g,(i%2?-.24:.18),y,0,1,.88,1)};for(let j=0;j<4;j++)mesh(new THREE.SphereGeometry(.05,6,5),toon('#ffe4a8',{emissive:'#ffcb91',emissiveIntensity:.4}),g,Math.sin(j*3)*.42,1.1+(j%2)*.4,Math.cos(j*3)*.42);return g}
 function buildLandmark(group, loc){
- const gold=toon('#e9ca84',{metalness:.2}), rose=toon(loc.color), stone=toon('#c5b5c2'), dark=toon('#45415d');
+ const gold=toon('#e9ca84'), rose=toon(loc.color), stone=toon('#c5b5c2'), dark=toon('#45415d');
  if(loc.id==='prism'){
    // central rose-gold academy, twin turrets and crystalline spires
    mesh(new THREE.BoxGeometry(3.7,1.8,2.4),rose,group,0,1.35,-1.2);mesh(new THREE.BoxGeometry(4.25,.25,2.8),gold,group,0,.55,-1.2);
