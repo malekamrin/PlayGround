@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 export class SceneManager {
   constructor(canvas) {
@@ -24,6 +25,7 @@ export class SceneManager {
     this.targetDistance = 11;
     this.addLights();
     this.addSky();
+    this.loadMapBackground();
     this.resize();
     window.addEventListener('resize', () => this.resize());
   }
@@ -57,6 +59,23 @@ export class SceneManager {
       for(let j=0;j<5;j++){const m=new THREE.Mesh(new THREE.SphereGeometry(THREE.MathUtils.randFloat(1.3,2.7),10,8),new THREE.MeshBasicMaterial({color:i%3===0?'#ffe9ee':'#ffffff',transparent:true,opacity:.29,depthWrite:false}));m.position.set(j*1.65-3.1,Math.sin(j)*.45,Math.cos(j*2)*.5);m.scale.y=.48;g.add(m);}
       g.position.set(x,y,z);g.userData.speed=THREE.MathUtils.randFloat(.12,.28);this.clouds.add(g);
     }
+  }
+  loadMapBackground(){
+    this.mapBackground=null;
+    new GLTFLoader().load('/assets/models/starlight-map.glb', gltf=>{
+      const model=gltf.scene;
+      model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+      const box=new THREE.Box3().setFromObject(model);
+      const size=box.getSize(new THREE.Vector3());
+      const center=box.getCenter(new THREE.Vector3());
+      const max=Math.max(size.x,size.y,size.z)||1;
+      model.position.sub(center);
+      model.scale.setScalar(120/max);
+      model.position.y=-size.y*60/max;
+      model.rotation.y=-0.18;
+      this.mapBackground=model;
+      this.scene.add(model);
+    },undefined,e=>console.warn('Main world map GLB failed to load',e));
   }
   resize(){const w=window.innerWidth,h=window.innerHeight;this.camera.aspect=w/h;this.camera.updateProjectionMatrix();this.renderer.setSize(w,h,false);}
   orbit(dx,dy){this.targetYaw-=dx*.006;this.targetPitch=THREE.MathUtils.clamp(this.targetPitch+dy*.004,-.05,.8);}

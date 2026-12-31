@@ -87,7 +87,7 @@ function makeIsland(scene,data,index){
   return root;
 }
 export class WorldBuilder {
-  constructor(scene){this.scene=scene;this.islands=[];ISLANDS.forEach((d,i)=>this.islands.push(makeIsland(scene,d,i)));this.addParticles();}
+  constructor(scene, options={}){this.scene=scene;this.islands=[];if(options.procedural!==false){ISLANDS.forEach((d,i)=>this.islands.push(makeIsland(scene,d,i)));}this.addParticles();}
   addParticles(){const count=600,positions=new Float32Array(count*3),colors=[];for(let i=0;i<count;i++){const a=Math.random()*Math.PI*2,r=THREE.MathUtils.randFloat(4,44);positions[i*3]=Math.cos(a)*r;positions[i*3+1]=THREE.MathUtils.randFloat(-1,15);positions[i*3+2]=Math.sin(a)*r;colors.push(1,.8+Math.random()*.18,1);}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(positions,3));g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));this.dust=new THREE.Points(g,new THREE.PointsMaterial({size:.11,vertexColors:true,transparent:true,opacity:.75,depthWrite:false}));this.scene.add(this.dust);}
   update(dt,t){this.dust.rotation.y+=dt*.012;this.islands.forEach(i=>i.traverse(o=>{if(o.userData.spin)o.rotation.z+=dt*.3;if(o.userData.float){o.position.y=1.5+Math.sin(t*1.4+o.userData.phase)*.38;o.rotation.y+=dt*.4;}}));}
 }

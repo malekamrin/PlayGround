@@ -13,7 +13,7 @@ class Game {
     this.save = SaveSystem.load();
     this.location = this.save.unlocked?.[0] || 'prism';
     this.sceneManager = new SceneManager(document.querySelector('#world'));
-    this.world = new WorldBuilder(this.sceneManager.scene);
+    this.world = new WorldBuilder(this.sceneManager.scene, { procedural: false });
     this.player = new CharacterRig(this.sceneManager.scene);
     this.sceneManager.player = this.player.root;
     this.combat = new CombatSystem(this.sceneManager.scene, this.player.root);
