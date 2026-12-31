@@ -16,7 +16,18 @@
       <div id="world-vignette"></div>
       <div id="hud"></div>
       <div id="toasts" aria-live="polite"></div>
-      <div id="boot"><div class="boot-mark">✦</div><div class="boot-title">ST★RLIGHT</div><div class="boot-caption">Waking the archipelago…</div><div class="boot-line"><i></i></div></div>
+      <div id="boot" role="status" aria-label="Loading Starlight Fairy Academy">
+        <video id="boot-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+          <source src="/assets/video/loading.mp4" type="video/mp4">
+        </video>
+        <div class="boot-shade"></div>
+        <div class="boot-brand">
+          <div class="boot-mark">✦</div>
+          <div class="boot-title">ST★RLIGHT</div>
+          <div class="boot-caption">Waking the archipelago…</div>
+          <div class="boot-line"><i></i></div>
+        </div>
+      </div>
     </div>
     <script type="module" src="/src/main.js"></script>
   </body>

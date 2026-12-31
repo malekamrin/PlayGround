@@ -28,6 +28,7 @@ class Game {
     this.drag = false;
     this.last = performance.now();
     this.bind();
+    this.dismissBoot();
     this.createIntro();
     this.clock = new THREE.Clock();
     requestAnimationFrame(() => this.animate());
@@ -40,6 +41,14 @@ class Game {
     c.addEventListener('pointermove', e => { if(!this.drag)return; this.sceneManager.orbit(this.px-e.clientX,this.py-e.clientY); this.px=e.clientX; this.py=e.clientY; });
     c.addEventListener('pointerup', () => this.drag=false);
     c.addEventListener('wheel', e => { e.preventDefault(); this.sceneManager.zoom(e.deltaY); }, {passive:false});
+  }
+  dismissBoot(){
+    const boot=document.querySelector('#boot');
+    if(!boot)return;
+    const dismiss=()=>{boot.classList.add('closing');setTimeout(()=>boot.remove(),900)};
+    const video=boot.querySelector('video');
+    if(video){video.play().catch(()=>{});video.addEventListener('error',dismiss,{once:true});}
+    setTimeout(dismiss,3200);
   }
   createIntro(){
     const overlay=document.createElement('div'); overlay.className='intro-overlay';
