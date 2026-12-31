@@ -1,7 +1,0 @@
-export class AudioEngine{
- constructor(){this.ctx=null;this.master=null;this.enabled=false;this.timer=null;this.step=0;this.notes=[261.63,329.63,392,523.25,392,329.63,293.66,349.23,440,587.33,440,349.23,220,293.66,349.23,440,349.23,293.66];}
- toggle(){if(!this.ctx){this.ctx=new (window.AudioContext||window.webkitAudioContext)();this.master=this.ctx.createGain();this.master.gain.value=.18;this.master.connect(this.ctx.destination);}this.enabled=!this.enabled;if(this.enabled){this.ctx.resume();this.play();this.timer=setInterval(()=>this.play(),1440);}else{clearInterval(this.timer);}}
- tone(freq,duration,type='sine',volume=.1,delay=0){if(!this.ctx)return;const t=this.ctx.currentTime+delay,o=this.ctx.createOscillator(),g=this.ctx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(this.master);o.start(t);o.stop(t+duration+.03);}
- play(){if(!this.enabled)return;const root=this.notes[this.step%this.notes.length];this.tone(root,1.15,'sine',.045);this.tone(root*1.25,.84,'triangle',.022,.18);this.tone(root*1.5,.9,'sine',.028,.36);this.tone(root*2,.72,'sine',.022,.72);this.tone(root*.5,1.1,'triangle',.028,.03);if(this.step%3===0){this.tone(root*3,.36,'sine',.025,.9);}this.step++;}
- sfx(kind='sparkle'){if(!this.ctx)return;const base=kind==='attack'?580:kind==='transform'?720:kind==='heal'?520:880;this.tone(base,.12,'sine',.09);this.tone(base*1.5,.2,'triangle',.055,.06);}
-}
