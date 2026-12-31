@@ -8,6 +8,7 @@ export class SceneManager {
     this.scene.fog = new THREE.FogExp2('#b1add6', 0.011);
     this.camera = new THREE.PerspectiveCamera(48, innerWidth / innerHeight, 0.1, 180);
     this.camera.position.set(0, 8.7, 14.5);
+    this.camera.lookAt(0, 1, 0);
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, 1.7));
     this.renderer.setSize(innerWidth, innerHeight);
