@@ -51,11 +51,12 @@ class Game {
     setTimeout(dismiss,3200);
   }
   createIntro(){
-    const overlay=document.createElement('div'); overlay.className='intro-overlay';
-    overlay.innerHTML=`<div class="intro-card"><button class="intro-close" aria-label="Close intro">×</button><video id="starlight-intro" playsinline poster="/assets/poster/starlight-fairy-academy-poster.jpg"><source src="/assets/video/starlight-fairy-academy-intro.mp4" type="video/mp4"></video><div class="intro-actions"><button class="gold-button intro-play">▶ PLAY INTRO</button><button class="text-action intro-enter">ENTER ACADEMY</button></div></div>`;
+    const overlay=document.createElement('div'); overlay.className='intro-overlay fullscreen-intro';
+    overlay.innerHTML=`<div class="intro-card"><button class="intro-close" aria-label="Close intro">×</button><video id="starlight-intro" autoplay muted playsinline preload="auto" poster="/assets/poster/starlight-fairy-academy-poster.jpg"><source src="/assets/video/starlight-fairy-academy-intro.mp4" type="video/mp4"></video><div class="intro-actions"><button class="gold-button intro-play">▶ REPLAY INTRO</button><button class="text-action intro-enter">ENTER ACADEMY</button></div></div>`;
     document.body.appendChild(overlay);
     const video=overlay.querySelector('video');
-    overlay.querySelector('.intro-play').onclick=async()=>{try{await video.play();}catch{}};
+    video.play().catch(()=>{});
+    overlay.querySelector('.intro-play').onclick=async()=>{try{video.currentTime=0;await video.play();}catch{}};
     overlay.querySelector('.intro-enter').onclick=()=>this.closeIntro(overlay);
     overlay.querySelector('.intro-close').onclick=()=>this.closeIntro(overlay);
     video.addEventListener('ended',()=>this.closeIntro(overlay));
