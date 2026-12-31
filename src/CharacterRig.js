@@ -1,0 +1,31 @@
+import { THREE } from './SceneManager.js';
+const mat=(c,opts={})=>new THREE.MeshToonMaterial({color:c,...opts});
+function part(g,m,p,x,y,z,sx=1,sy=1,sz=1){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;o.receiveShadow=true;p.add(o);return o}
+export class CharacterRig{
+ constructor(scene){this.scene=scene;this.root=new THREE.Group();scene.add(this.root);this.root.position.set(0,.35,3.8);this.motion=new THREE.Group();this.root.add(this.motion);this.turn=0;this.walk=0;this.flying=false;this.transformed=false;this.build();this.companion=this.makeFox();scene.add(this.companion)}
+ build(){this.motion.clear();const skin=mat('#ffe0d2'),hair=mat('#9e527d'),dress=mat('#e98cb4'),gold=mat('#f2cf79'),eye=mat('#31456d'),wing=mat('#9fe9ff',{transparent:true,opacity:.58,side:THREE.DoubleSide,emissive:'#87daff',emissiveIntensity:.3});
+  const body=new THREE.Group();this.motion.add(body);this.body=body;
+  part(new THREE.SphereGeometry(.43,12,10),skin,body,0,1.58,0,.76,1.05,.58);
+  part(new THREE.ConeGeometry(.68,1.15,7),mat(this.transformed?'#cf94d6':'#df80ab'),body,0,1.02,0,1,1,.75);
+  part(new THREE.TorusGeometry(.45,.06,6,16),gold,body,0,.75,0,1,1,.72).rotation.x=Math.PI/2;
+  part(new THREE.SphereGeometry(.4,16,12),skin,body,0,2.38,0,1,.98,.85);
+  part(new THREE.SphereGeometry(.44,12,8,0,Math.PI*2,0,Math.PI*.56),hair,body,0,2.54,-.055,1.08,1,.95);
+  part(new THREE.SphereGeometry(.2,8,6),hair,body,-.33,2.26,.08,.8,1.2,.9);part(new THREE.SphereGeometry(.2,8,6),hair,body,.33,2.26,.08,.8,1.2,.9);
+  for(const x of [-.145,.145]){part(new THREE.SphereGeometry(.052,8,6),eye,body,x,2.37,.342,1,1,.62);part(new THREE.SphereGeometry(.018,5,4),mat('#fff'),body,x-.012,2.39,.373)}
+  part(new THREE.SphereGeometry(.025,6,4),mat('#d48197'),body,0,2.29,.37,.8,.55,.6);
+  for(const x of [-.23,.23]){const arm=part(new THREE.CapsuleGeometry(.105,.47,4,7),skin,body,x,1.45,0,.82,1,1);arm.rotation.z=x<0?-.3:.3;part(new THREE.SphereGeometry(.11,7,6),skin,body,x*1.6,1.2,.05)}
+  for(const x of [-.16,.16])part(new THREE.CylinderGeometry(.105,.12,.43,7),mat('#f5e3eb'),body,x,.32,0,1,1,1);
+  for(const side of [-1,1]){const w=part(new THREE.ShapeGeometry(this.wingShape()),wing,body,side*.18,1.8,-.25,side,1,1);w.rotation.y=side*.16;const gl=part(new THREE.TorusGeometry(.48,.026,5,18,Math.PI),gold,body,side*.53,1.96,-.3,1,1,1);gl.rotation.z=side<0?Math.PI*.5:-Math.PI*.5}
+  // wand and floating charm
+  const wand=new THREE.Group();body.add(wand);wand.position.set(.49,1.1,.2);wand.rotation.z=-.2;part(new THREE.CylinderGeometry(.025,.038,.75,6),gold,wand,0,.35,0);part(new THREE.OctahedronGeometry(.15),mat('#a3efff',{emissive:'#4bcafa',emissiveIntensity:.55}),wand,0,.78,0,1,.8,1);
+ }
+ wingShape(){const s=new THREE.Shape();s.moveTo(0,0);s.quadraticCurveTo(-.1,.7,-.82,1.05);s.quadraticCurveTo(-.92,.1,-.28,-.16);s.quadraticCurveTo(-.02,-.1,0,0);return s}
+ makeFox(){const g=new THREE.Group();const orange=mat('#d98b4e'),cream=mat('#f3d9b2'),dark=mat('#60434b');part(new THREE.SphereGeometry(.36,10,8),orange,g,0,.38,0,1.2,.78,.7);part(new THREE.SphereGeometry(.2,9,7),cream,g,.28,.48,.29,.8,.7,.7);part(new THREE.SphereGeometry(.18,8,6),orange,g,.35,.37,-.25,1.5,.7,.75);part(new THREE.ConeGeometry(.12,.45,6),orange,g,.4,.82,.22,1,1,1).rotation.z=-.2;part(new THREE.ConeGeometry(.12,.45,6),orange,g,.68,.78,.25,1,1,1).rotation.z=-.3;part(new THREE.SphereGeometry(.045,6,5),dark,g,.4,.52,.45);part(new THREE.TorusGeometry(.22,.075,6,12,4.7),orange,g,-.4,.62,-.13,1.1,1.2,1);return g}
+ setCompanion(name){this.companion.remove(...this.companion.children);let model;if(name==='Fox')model=this.makeFox();else if(name==='Deer'){model=new THREE.Group();part(new THREE.SphereGeometry(.34,10,8),mat('#976d4f'),model,0,.38,0,1.25,.78,.72);part(new THREE.SphereGeometry(.2,9,7),mat('#d1b795'),model,.28,.48,.28,.8,.75,.7);for(const x of [-.14,.14]){const horn=part(new THREE.CylinderGeometry(.025,.06,.55,5),mat('#d5c4a0'),model,x,.85,-.03);horn.rotation.z=x<0?-.3:.3}part(new THREE.SphereGeometry(.04,6,5),mat('#27394b'),model,.4,.52,.43)}else{model=new THREE.Group();part(new THREE.SphereGeometry(.32,10,8),mat('#d9dce6'),model,0,.4,0,1,.9,.72);part(new THREE.SphereGeometry(.18,9,7),mat('#465477'),model,.02,.57,.27,1,.8,.5);for(const x of [-.18,.18]){part(new THREE.SphereGeometry(.06,7,5),mat('#f5d686'),model,x,.63,.4);const ear=part(new THREE.ConeGeometry(.11,.38,5),mat('#353f61'),model,x,.85,.02);ear.rotation.z=x<0?-.2:.2}}
+ while(model.children.length){const c=model.children[0];c.parent.remove(c);this.companion.add(c)}this.companion.userData.name=name;this.companion.scale.setScalar(.8)}
+ equip(kind,value){if(kind==='wings'){this.wingStyle=value;this.recolorWings(value)}if(kind==='hair'){const colors={'Rose': '#9e527d','Silver':'#d7e1ef','Midnight':'#3e416f','Honey':'#c88745'};this.motion.children[0]?.children.filter(o=>o.geometry?.type==='SphereGeometry').slice(4,7).forEach(o=>o.material.color.set(colors[value]||colors.Rose))}if(kind==='outfit'){this.outfit=value;this.rebuildOutfit(value)}}
+ recolorWings(value){const color={Rainbow:'#e9a7ff',Gold:'#eecb75',Starry:'#9adff5',Forest:'#7bdfa5',Crystal:'#a8d9ff'}[value]||'#9fe9ff';this.motion.traverse(o=>{if(o.geometry?.type==='ShapeGeometry'){o.material=mat(color,{transparent:true,opacity:.62,side:THREE.DoubleSide,emissive:color,emissiveIntensity:.4})}})}
+ rebuildOutfit(value){this.outfit=value;this.motion.traverse(o=>{if(o.geometry?.type==='ConeGeometry'&&Math.abs(o.position.y-1.02)<.05)o.material=mat(value==='Moonweave'?'#777abd':value==='Rose armor'?'#c986ac':'#df80ab')})}
+ transform(){this.transformed=!this.transformed;this.build();this.recolorWings(this.transformed?'Rainbow':this.wingStyle||'Starry');return this.transformed}
+ update(dt,velocity, cameraYaw){this.walk+=dt*(velocity.length()>.02?11:3);this.body.rotation.z=Math.sin(this.walk)*Math.min(velocity.length()*1.7,.12);this.body.position.y=Math.abs(Math.sin(this.walk*1.5))*(velocity.length()>.02?.08:.025)+(this.flying?.5*Math.sin(this.walk*1.3):0);if(velocity.length()>.02)this.root.rotation.y=Math.atan2(velocity.x,velocity.z);this.companion.position.lerp(new THREE.Vector3(this.root.position.x-1.15,this.root.position.y+.1+Math.sin(this.walk)*.12,this.root.position.z+1),1-Math.exp(-dt*3));this.companion.rotation.y=this.root.rotation.y}
+}

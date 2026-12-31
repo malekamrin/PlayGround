@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#111a32" />
+  <title>Starlight: Fairy Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <div id="world"></div>
+    <div class="vignette"></div>
+    <div class="sparkle-wash"></div>
+
+    <header class="top-hud">
+      <section class="player-card ornate">
+        <div class="avatar-frame"><div class="avatar-art">✧</div><span class="level-tag">LV <b id="level">01</b></span></div>
+        <div class="player-info"><div class="player-name">LUMI <span class="class-tag">FAIRY</span></div><div class="meter-label"><span>HP</span><span id="hp-text">100 / 100</span></div><div class="meter hp"><i id="hp-bar"></i></div><div class="meter-label"><span>MP</span><span id="mp-text">80 / 80</span></div><div class="meter mp"><i id="mp-bar"></i></div></div>
+        <div class="party-stack"><button class="party-orb active" data-companion="Fox" title="Ember fox">🦊</button><button class="party-orb" data-companion="Deer" title="Moss deer">🦌</button><button class="party-orb" data-companion="Owl" title="Luna owl">🦉</button></div>
+      </section>
+      <section class="center-info"><div class="location-kicker"><span class="tiny-star">✦</span> SKY ARCHIPELAGO <span class="tiny-star">✦</span></div><h1 id="location-title">PRISM SPIRES</h1><div class="exp-row"><span>EXP</span><div class="exp-meter"><i id="exp-bar" style="width:34%"></i></div><span id="exp-text">340 / 1000</span></div></section>
+      <section class="utility"><div class="currency ornate"><span class="gem-icon">◆</span><span id="gems">24</span><small>GEMS</small><button class="plus-gems" title="Collect a gem">+</button></div><div class="utility-actions"><button class="icon-button" data-panel="map"><span>✥</span><small>MAP</small></button><button class="icon-button" data-panel="wardrobe"><span>♧</span><small>STYLE</small></button><button class="icon-button" data-panel="quest"><span>☼</span><small>QUEST</small></button><button class="icon-button" data-panel="menu"><span>☰</span><small>MENU</small></button></div></section>
+    </header>
+
+    <aside class="quest-chip ornate"><div class="quest-sigil">✧</div><div><div class="quest-overline">CURRENT CHAPTER <span id="quest-count">01 / 13</span></div><strong id="quest-name">A new constellation</strong><p id="quest-hint">Speak with Headmistress Elowen</p></div><button class="pin-btn" data-panel="quest" title="Quest journal">⌖</button></aside>
+    <div class="boss-bar ornate hidden" id="boss-bar"><div class="boss-title"><span>☾</span> RIFT WARDEN <span>☾</span></div><div class="boss-meter"><i id="boss-hp"></i></div><div class="boss-caption">THE FRACTURED GUARDIAN</div></div>
+
+    <div class="interact-prompt hidden" id="interact-prompt"><kbd>E</kbd><span id="interact-label">Speak with Headmistress</span></div>
+    <div class="toast" id="toast"></div>
+    <div class="combat-float" id="combat-float"></div>
+
+    <div class="bottom-left-controls"><div class="dpad"><button data-move="up">▲</button><div><button data-move="left">◀</button><button class="dpad-center">✦</button><button data-move="right">▶</button></div><button data-move="down">▼</button></div><div class="joystick"><div class="joy-ring"><div class="joy-knob"></div></div><small>MOVE</small></div></div>
+    <div class="bottom-center-hint"><span class="keycap">W A S D</span> MOVE <span class="sep">·</span> <span class="keycap">SPACE</span> FLY <span class="sep">·</span> <span class="keycap">SHIFT</span> DASH <span class="sep">·</span> <span class="keycap">E</span> INTERACT</div>
+    <div class="bottom-right-controls"><div class="action-row"><button class="action-btn" id="flight-btn"><span>⌁</span><small>FLIGHT</small></button><button class="action-btn" id="updraft-btn"><span>↑</span><small>UPDRAFT</small></button><button class="action-btn" id="shield-btn"><span>◈</span><small>SHIELD</small></button><button class="action-btn" id="dash-btn"><span>➤</span><small>DASH</small></button><button class="action-btn attack" id="attack-btn"><span>✦</span><small>ATTACK</small></button><button class="action-btn burst" id="burst-btn"><span>✧</span><small>BURST</small></button></div><div class="transform-row"><button class="pill-button" id="transform-btn">✧ TRANSFORM</button><button class="pill-button" data-panel="wardrobe">♧ EQUIP</button></div></div>
+    <button class="sound-button" id="sound-btn" title="Toggle music">♫ <span>ON</span></button>
+
+    <section class="dialogue ornate hidden" id="dialogue"><div class="speaker-portrait">✧</div><div class="dialogue-copy"><div class="speaker-name" id="speaker-name">HEADMISTRESS ELOWEN</div><p id="dialogue-text"></p><div class="dialogue-choices" id="dialogue-choices"></div></div><button class="dialogue-next" id="dialogue-next">CONTINUE <span>›</span></button></section>
+
+    <div class="modal-backdrop hidden" id="modal-backdrop"><section class="modal ornate" id="modal"><button class="close-button" id="close-modal">×</button><div class="modal-eyebrow">✧ ST★RLIGHT ACADEMY ✧</div><h2 id="modal-title">JOURNAL</h2><div id="modal-content"></div></section></div>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
